@@ -1,0 +1,30 @@
+{
+  "books": [
+    {
+      "id": 1,
+      "title": "Harry Putter",
+      "category": "Fantasy",
+      "price": 15
+    },
+    {
+      "id": 2,
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "category": "Self-development",
+      "price": 19
+    },
+    {
+      "id": 4,
+      "title": "Poor Dad",
+      "category": "Personal finance",
+      "price": 14
+    },
+    {
+      "id": 5,
+      "title": "The Art of War",
+      "author": "Sun Tzu",
+      "category": "Classics",
+      "price": 12
+    }
+  ]
+}
