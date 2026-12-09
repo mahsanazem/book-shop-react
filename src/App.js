@@ -60,7 +60,10 @@ function App() {
 
   useEffect(() => {
     const controller = new AbortController();
-    loadBooks(controller.signal);
+    // Let Strict Mode clean up its first effect before starting the request.
+    queueMicrotask(() => {
+      if (!controller.signal.aborted) loadBooks(controller.signal);
+    });
     return () => controller.abort();
   }, [loadBooks]);
 
