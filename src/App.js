@@ -6,6 +6,7 @@ import BookList from "./components/BookList/BookList";
 import FilterBook from "./components/FilterBook/FilterBook";
 import Account from "./components/Account/Account";
 import Checkout from "./components/Checkout/Checkout";
+import { fetchBookMetadata } from "./openLibrary";
 
 const demo = process.env.REACT_APP_DEMO === "true";
 const endpoint = "http://localhost:8000/books";
@@ -33,8 +34,25 @@ function App() {
     setStatus("loading");
     try {
       const response = await axios.get(catalogUrl, { signal });
-      setBooks(demo ? response.data.books : response.data);
+      const catalog = demo ? response.data.books : response.data;
+      setBooks(catalog);
       setStatus("ready");
+
+      try {
+        const metadata = await fetchBookMetadata(catalog, signal);
+        if (signal?.aborted) return;
+        setBooks((previous) => previous.map((book) => {
+          const work = metadata.get(book.openLibraryKey);
+          return work ? {
+            ...book,
+            title: work.title || book.title,
+            author: work.author || book.author,
+            coverUrl: work.coverUrl
+          } : book;
+        }));
+      } catch {
+        // Keep the catalog usable when Open Library is unavailable.
+      }
     } catch (error) {
       if (!axios.isCancel(error)) setStatus("error");
     }
@@ -143,7 +161,11 @@ function App() {
           <Route path="*" element={<div className="empty"><h1>Page not found</h1><Link className="button" to="/">Back to the bookshop</Link></div>} />
         </Routes>
       </main>
-      <footer className="container footer"><Link to="/">Book Shop</Link><Link to="/account">Manage catalog</Link></footer>
+      <footer className="container footer">
+        <Link to="/">Book Shop</Link>
+        <a href="https://openlibrary.org/">Book data from Open Library</a>
+        <Link to="/account">{demo ? "View catalog" : "Manage catalog"}</Link>
+      </footer>
       <div className={notice ? "toast" : "sr-only"} role="status">{notice}</div>
     </>
   );

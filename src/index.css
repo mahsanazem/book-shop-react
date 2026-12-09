@@ -66,12 +66,13 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.65rem); font-weight: 600; }
 .result-count { flex: 0 0 auto; color: var(--muted); font-size: .85rem; }
 .book-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .book-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
-.cover-stage { display: grid; place-items: center; min-height: 212px; padding: 20px; background: radial-gradient(ellipse at 42% 26%, #ffffff73, transparent 78%), var(--stage); }
+.cover-stage { position: relative; display: grid; place-items: center; min-height: 212px; padding: 20px; background: radial-gradient(ellipse at 42% 26%, #ffffff73, transparent 78%), var(--stage); }
 .plum { --stage: #e7dce5; --cover: #462e4b; --type: #f4d5a5; }
 .ochre { --stage: #eedbbb; --cover: #e8c580; --type: #442b19; }
 .cedar { --stage: #ebd8d1; --cover: #843e2f; --type: #ffe8c9; }
 .pine { --stage: #dbe5d7; --cover: #284b3d; --type: #f3dfa9; }
 .book-cover { display: grid; grid-template-rows: 1fr auto 1fr; place-items: center; gap: 6px; width: min(100%, 128px); height: 171px; padding: 13px 10px 10px 15px; border-radius: 3px 6px 6px 3px; border-right: 3px solid #fff9; background: linear-gradient(90deg, #0004, transparent 9%), var(--cover); color: var(--type); text-align: center; box-shadow: inset 6px 0 #0002, 6px 10px 14px #20150f35; }
+.edition-cover { position: absolute; inset: 20px 0; margin: auto; height: 171px; width: 128px; object-fit: cover; border-radius: 3px 6px 6px 3px; box-shadow: 6px 10px 14px #20150f35; }
 .cover-title { align-self: end; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font: 600 1.14rem/1.1 var(--serif); }
 .cover-ornament { width: 60%; padding-block: 4px; border-block: 1px solid currentColor; font-size: .8rem; }
 .cover-author { align-self: start; font-size: .6rem; letter-spacing: .075em; text-transform: uppercase; }
@@ -98,7 +99,7 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.65rem); font-weight: 600; }
 .record-list small { display: block; color: var(--muted); }
 .total { display: flex; justify-content: space-between; margin-block: 16px 8px; }
 .muted { color: var(--muted); font-size: .9rem; }
-.footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; border-top: 1px solid var(--line); font-size: .9rem; }
+.footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 72px; border-top: 1px solid var(--line); font-size: .9rem; }
 .footer a:first-child { font: 700 1.15rem var(--serif); }
 .footer a:hover { text-decoration: underline; }
 .toast { position: fixed; z-index: 1; right: 16px; bottom: 16px; max-width: calc(100vw - 32px); padding: 12px 17px; border-radius: 9px; background: var(--green); color: white; box-shadow: 0 5px 20px #0003; }
@@ -125,6 +126,7 @@ h2 { font-size: clamp(1.7rem, 3.4vw, 2.65rem); font-weight: 600; }
   .book-grid { gap: 10px; }
   .cover-stage { min-height: 177px; padding: 11px; }
   .book-cover { width: 105px; height: 147px; }
+  .edition-cover { inset: 11px 0; width: 105px; height: 147px; }
   .cover-title { font-size: 1rem; }
   .book-details { padding: 10px; }
   .book-details h3 { font-size: 1.12rem; }

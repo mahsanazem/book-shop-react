@@ -15,6 +15,15 @@ function Book({ book, inBag, onAdd }) {
           <span className="cover-ornament">✦</span>
           <span className="cover-author">{book.author}</span>
         </div>
+        {book.coverUrl && (
+          <img
+            className="edition-cover"
+            src={book.coverUrl}
+            alt=""
+            loading="lazy"
+            onError={(event) => { event.currentTarget.hidden = true; }}
+          />
+        )}
       </div>
       <div className="book-details">
         <p className="book-category">{book.category || "Other"}</p>
