@@ -2,6 +2,8 @@
 
 A React bookstore with catalog search, category filters, and a shopping bag. The catalog uses JSON Server as a local API.
 
+[Live demo](https://mahsanazem.github.io/book-shop-react/) uses a sample catalog. Online payment is unavailable.
+
 ## Run locally
 
 Run `npm install`, then start the API with `npm run server` and the storefront with `npm start` in separate terminals. Open http://localhost:3000.

@@ -7,7 +7,9 @@ import FilterBook from "./components/FilterBook/FilterBook";
 import Account from "./components/Account/Account";
 import Checkout from "./components/Checkout/Checkout";
 
+const demo = process.env.REACT_APP_DEMO === "true";
 const endpoint = "http://localhost:8000/books";
+const catalogUrl = demo ? `${process.env.PUBLIC_URL}/demo-catalog.json` : endpoint;
 const bagKey = "book-shop-bag";
 
 function readBag() {
@@ -30,8 +32,8 @@ function App() {
   const loadBooks = useCallback(async (signal) => {
     setStatus("loading");
     try {
-      const response = await axios.get(endpoint, { signal });
-      setBooks(response.data);
+      const response = await axios.get(catalogUrl, { signal });
+      setBooks(demo ? response.data.books : response.data);
       setStatus("ready");
     } catch (error) {
       if (!axios.isCancel(error)) setStatus("error");
@@ -107,14 +109,14 @@ function App() {
                   <p className="eyebrow">THE INDEPENDENT BOOKSHOP</p>
                   <h1 id="hero-title">A good book<br />changes <em>everything.</em></h1>
                   <p>Find a story to get lost in, an idea to hold onto, or a favorite to pass along.</p>
-                  <a className="button button-light" href="#catalog">Explore the shelves <span aria-hidden="true">↓</span></a>
+                  <button className="button button-light" onClick={() => document.getElementById("catalog-title").focus()}>Explore the shelves <span aria-hidden="true">↓</span></button>
                 </div>
                 <img src={`${process.env.PUBLIC_URL}/reading-room.jpg`} alt="An open book and olive sprig resting on a stack of clothbound books" />
               </section>
 
               <section id="catalog" className="catalog" aria-labelledby="catalog-title">
                 <div className="section-heading">
-                  <h2 id="catalog-title">Browse the shelves</h2>
+                  <h2 id="catalog-title" tabIndex={-1}>Browse the shelves</h2>
                   <FilterBook query={query} onFilter={setQuery} />
                 </div>
                 <div className="catalog-toolbar">
@@ -136,7 +138,7 @@ function App() {
               </section>
             </>
           } />
-          <Route path="/account" element={status === "ready" ? <Account books={books} onAdd={addBook} onDelete={deleteBook} /> : catalogStatus} />
+          <Route path="/account" element={status === "ready" ? <Account readOnly={demo} books={books} onAdd={addBook} onDelete={deleteBook} /> : catalogStatus} />
           <Route path="/checkout" element={status === "ready" ? <Checkout books={bagBooks} onRemove={(id) => setBag((previous) => previous.filter((bookId) => bookId !== id))} /> : catalogStatus} />
           <Route path="*" element={<div className="empty"><h1>Page not found</h1><Link className="button" to="/">Back to the bookshop</Link></div>} />
         </Routes>
